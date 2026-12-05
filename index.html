@@ -59,7 +59,8 @@
         <p>Drop <b>down through</b> every hoop. <b>Combo:</b> clean makes in a row pay 2, 4, 6, 8&hellip; (the n-th clean pays x n); a rim touch pays 1 and breaks the combo. From the third clean in a row you are <b>on fire</b> and the hoops turn gold. The rims start big and get smaller.</p>
         <p><b>Hoops:</b> moving, tilted, <span style="color:#5ee">cyan = upside down</span> (go <b>up</b> through it), <b>saws</b> on the rim ends (don't touch), and <b>locked</b> hoops: touch the padlock first or the lid stays shut.</p>
         <p><b>One ball.</b> A missed hoop, a saw, the <b>ceiling</b> or the bottom ends the run, unless you hold an extra ball: collect <b>3 hearts</b> for one (up to 3 extra). Also pick up a <b>shield</b> (saves one mistake) and <b>x2</b> (doubles the next 5 makes). A hoop you made turns see-through: fly straight through it. A moving hoop shows its track.</p>
-        <p class="small">Switches: <a href="?lives=0">no hearts</a> &middot; <a href="?skin=glider">play as the glider</a> &middot; <a href="?bot=1&amp;skin=glider&amp;balls=4">glider bot</a> &middot; <a href="?solid=1">solid made hoops</a> &middot; <a href="?fade=0">no see-through</a> &middot; <a href="?boosters=0">no boosters</a> &middot; <a href="?variety=0">plain hoops</a> &middot; <a href="?">everything on</a> &middot; <a href="?bot=1">watch the bot</a> &middot; <a href="?bot=1&amp;balls=4">bot with 4 balls</a></p>
+        <p><b>Squeeze zones:</b> the ceiling and the floor close in around a few hoops; touch either and it counts as a mistake. <b>No-net hoops</b> score <b>+1</b> but nothing slows the ball down, and <b>saw hoops</b> are a bit wider.</p>
+        <p class="small">Switches: <a href="?lives=0">no hearts</a> &middot; <a href="?skin=glider">play as the glider</a> &middot; <a href="?bot=1&amp;skin=glider&amp;balls=4">glider bot</a> &middot; <a href="?solid=1">solid made hoops</a> &middot; <a href="?fade=0">no see-through</a> &middot; <a href="?boosters=0">no boosters</a> &middot; <a href="?variety=0">plain hoops</a> &middot; <a href="?nets=none">no nets</a> &middot; <a href="?nets=all">all nets</a> &middot; <a href="?squeeze=0">no squeeze</a> &middot; <a href="?">everything on</a> &middot; <a href="?bot=1">watch the bot</a> &middot; <a href="?bot=1&amp;balls=4">bot with 4 balls</a></p>
         <p class="small">A Play Perfect prototype. Unity WebGL build.</p>
     </div>
 </div>
@@ -83,7 +84,7 @@
     }).then(function (instance) {
         window.unityInstance = instance;
         var q = new URLSearchParams(location.search), opts = [];
-        ["lives", "boosters", "variety", "combo", "solid", "balls", "skin", "fade"].forEach(function (k) { if (q.has(k)) opts.push(k + "=" + q.get(k)); });
+        ["lives", "boosters", "variety", "combo", "solid", "balls", "skin", "fade", "nets", "squeeze", "slowmo"].forEach(function (k) { if (q.has(k)) opts.push(k + "=" + q.get(k)); });
         if (opts.length) instance.SendMessage("GameDriver", "WebOptions", opts.join(";"));
         if (/[?&]bot=1/.test(location.search)) instance.SendMessage("GameDriver", "WebBot", "1");
         loader.style.opacity = 0;
