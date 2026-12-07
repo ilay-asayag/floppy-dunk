@@ -6,10 +6,10 @@
         // iOS: game audio follows the ringer switch, like the native app.
         if (navigator.audioSession) { try { navigator.audioSession.type = 'ambient'; } catch (e) {} }
     </script>
-    <title>Floppy Dunk</title>
+    <title>Sky Swish</title>
     <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <meta name="description" content="Floppy Dunk: flap a winged basketball through the hoops. A Play Perfect prototype built in Unity.">
-    <meta property="og:title" content="Floppy Dunk">
+    <meta name="description" content="Sky Swish: flap a winged basketball through the hoops. A Play Perfect prototype built in Unity.">
+    <meta property="og:title" content="Sky Swish">
     <meta property="og:description" content="Hop the ball and drop it through every hoop. Go clean for streaks.">
     <meta property="og:image" content="TemplateData/share.jpg">
     <meta name="theme-color" content="#2b1d3f">
@@ -48,13 +48,13 @@
     <div id="frame">
         <canvas id="unity-canvas" tabindex="-1"></canvas>
         <div id="loader">
-            <img src="TemplateData/logo.png" alt="Floppy Dunk">
+            <img src="TemplateData/logo.png" alt="Sky Swish">
             <div id="bar"><div id="fill"></div></div>
             <div id="status">Loading…</div>
         </div>
     </div>
     <div id="side">
-        <h1>Floppy Dunk</h1>
+        <h1>Sky Swish</h1>
         <p><b>Tap</b> (or <kbd>Space</kbd> / click) to hop up and forward. Between taps the ball flies on its own arc and bounces off the rim.</p>
         <p>Drop <b>down through</b> every hoop. <b>Combo:</b> clean makes in a row pay 2, 4, 6, 8&hellip; (the n-th clean pays x n); a rim touch pays 1 and breaks the combo. From the third clean in a row you are <b>on fire</b> and the hoops turn gold. The rims start big and get smaller.</p>
         <p><b>Hoops:</b> moving, tilted, <span style="color:#5ee">cyan = upside down</span> (go <b>up</b> through it), <b>saws</b> on the rim ends (don't touch), and <b>locked</b> hoops: touch the padlock first or the lid stays shut.</p>

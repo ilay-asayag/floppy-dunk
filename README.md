@@ -1,4 +1,4 @@
-# Floppy Dunk — play in your browser
+# Sky Swish — play in your browser
 
 **Play: https://ilay-asayag.github.io/floppy-dunk/**
 
