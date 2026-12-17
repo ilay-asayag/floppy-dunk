@@ -56,9 +56,9 @@
     <div id="side">
         <h1>Sky Swish</h1>
         <p><b>Tap</b> (or <kbd>Space</kbd> / click) to hop up and forward. Between taps the ball flies on its own arc and bounces off the rim.</p>
-        <p>Drop <b>down through</b> every hoop. <b>Combo:</b> clean makes in a row pay 2, 4, 6, 8&hellip; (the n-th clean pays x n); any touch of the rim pays 1 and breaks the combo. From the third clean in a row you are <b>on fire</b> and the hoops turn gold. The rims start big and get smaller.</p>
+        <p>Drop <b>down through</b> every hoop. <b>Combo:</b> a clean make pays 2. From the third in a row you are <b>on fire</b> and each pays 4, then 6 from the 10th, 8 from the 20th and 10 from the 40th. Any touch of the rim pays 1 and breaks the combo. The rims start big and get smaller.</p>
         <p><b>Hoops:</b> moving, tilted, <span style="color:#5ee">cyan = upside down</span> (go <b>up</b> through it), <b>saws</b> on the rim ends (don't touch), and <b>locked</b> hoops: touch the padlock first or the lid stays shut.</p>
-        <p><b>Two balls and a shield.</b> A missed hoop, a saw, a column or the bottom costs one, and then nothing can hurt you for 3 seconds (the ball blinks while you are safe). A <b>heart</b> wins back a lost ball and a <b>shield</b> saves one mistake, but both get rarer as you fly and then stop, while special hoops take over. A hoop you made turns see-through: fly straight through it. A moving hoop shows its track.</p>
+        <p><b>One ball.</b> A missed hoop, a saw, a column or the bottom costs one, and then nothing can hurt you for 3 seconds (the ball blinks while you are safe). A <b>heart</b> adds a ball (two at most) and a <b>shield</b> saves one mistake, but both get rarer as you fly and then stop, while special hoops take over. A hoop you made turns see-through: fly straight through it. A moving hoop shows its track.</p>
         <p><b>Squeeze zones:</b> the ceiling and the floor close in around a few hoops; touch either and it counts as a mistake. <b>No-net hoops</b> score <b>+1</b> but nothing slows the ball down, and <b>saw hoops</b> are a bit wider.</p>
         <p class="small">Switches: <a href="?court=hazard">steel and yellow stripes</a> &middot; <a href="?lives=0">no hearts</a> &middot; <a href="?skin=glider">play as the glider</a> &middot; <a href="?solid=1">solid made hoops</a> &middot; <a href="?fade=0">no see-through</a> &middot; <a href="?boosters=0">no boosters</a> &middot; <a href="?variety=0">plain hoops</a> &middot; <a href="?nets=none">no nets</a> &middot; <a href="?nets=all">all nets</a> &middot; <a href="?squeeze=0">no squeeze</a> &middot; <a href="?">everything on</a></p>
         <p class="small">A Play Perfect prototype. Unity WebGL build.</p>
@@ -84,7 +84,7 @@
     }).then(function (instance) {
         window.unityInstance = instance;
         var q = new URLSearchParams(location.search), opts = [];
-        ["court", "lives", "boosters", "variety", "combo", "solid", "balls", "skin", "fade", "nets", "squeeze", "slowmo", "cut", "rim", "netslow", "bonus", "pipes", "pipefreq", "pipegap", "sideways", "sidefreq", "ceiling", "bounds"].forEach(function (k) { if (q.has(k)) opts.push(k + "=" + q.get(k)); });
+        ["court", "lives", "boosters", "variety", "combo", "score", "solid", "balls", "skin", "fade", "nets", "squeeze", "slowmo", "cut", "rim", "netslow", "bonus", "pipes", "pipefreq", "pipegap", "sideways", "sidefreq", "ceiling", "bounds"].forEach(function (k) { if (q.has(k)) opts.push(k + "=" + q.get(k)); });
         // The course seed: ?seed=N pins it (a shareable course); otherwise a new one per visit. The game itself
         // never reads the clock, so every course is a pure function of this seed.
         var seed = /^[0-9]{1,10}$/.test(q.get("seed") || "") && +q.get("seed") > 0 ? q.get("seed")
